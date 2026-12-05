@@ -12,7 +12,6 @@
     .venv\Scripts\python.exe -m pip install -r requirements.txt
     .venv\Scripts\python.exe -m uvicorn carshare.app:app --host 127.0.0.1 --port 8000
 
-В Linux/macOS используйте .venv/bin/python вместо .venv\Scripts\python.exe. Первый запуск создаёт БД в data/. Откройте [Парк](http://127.0.0.1:8000), [интерактивное описание API](http://127.0.0.1:8000/docs) или [OpenAPI JSON](http://127.0.0.1:8000/openapi.json). Путь к файлу БД задаётся переменной CARSHARE_DB. Swagger UI по адресу /docs загружается с локального сервера и работает без интернета.
 
 Альтернативный вариант запуска - docker compose up --build. Требуется Docker с Compose. База хранится в именованном томе park-data. Порт опубликован на loopback.
 
