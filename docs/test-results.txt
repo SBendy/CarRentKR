@@ -1,0 +1,64 @@
+RTU MIREA: Park prototype verification, 05.12.2026
+Command: python -m unittest discover -s tests -v
+
+Run 1
+test_authentication_and_access (test_api.PrototypeTests.test_authentication_and_access) ... ok
+test_booking_and_maintenance_cannot_claim_same_car (test_api.PrototypeTests.test_booking_and_maintenance_cannot_claim_same_car) ... ok
+test_cancel_and_expire_at_exact_boundary (test_api.PrototypeTests.test_cancel_and_expire_at_exact_boundary) ... ok
+test_catalog_health_contract_and_validation (test_api.PrototypeTests.test_catalog_health_contract_and_validation) ... ok
+CATALOG count=100 requests=100 concurrency=10 p95_ms=60.1
+test_catalog_under_parallel_reads (test_api.PrototypeTests.test_catalog_under_parallel_reads) ... ok
+test_clock_correction_does_not_break_start_cancel_or_finish (test_api.PrototypeTests.test_clock_correction_does_not_break_start_cancel_or_finish) ... ok
+test_concurrent_reservations_in_20_trials (test_api.PrototypeTests.test_concurrent_reservations_in_20_trials) ... ok
+test_fleet_rules (test_api.PrototypeTests.test_fleet_rules) ... ok
+test_lifecycle_and_retry_preserve_cost (test_api.PrototypeTests.test_lifecycle_and_retry_preserve_cost) ... ok
+test_owner_isolation_and_persistence (test_api.PrototypeTests.test_owner_isolation_and_persistence) ... ok
+test_same_driver_cannot_book_two_different_cars_at_once (test_api.PrototypeTests.test_same_driver_cannot_book_two_different_cars_at_once) ... ok
+test_unique_indexes_at_storage_boundary (test_api.PrototypeTests.test_unique_indexes_at_storage_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 23.669s
+
+OK
+
+Run 2
+test_authentication_and_access (test_api.PrototypeTests.test_authentication_and_access) ... ok
+test_booking_and_maintenance_cannot_claim_same_car (test_api.PrototypeTests.test_booking_and_maintenance_cannot_claim_same_car) ... ok
+test_cancel_and_expire_at_exact_boundary (test_api.PrototypeTests.test_cancel_and_expire_at_exact_boundary) ... ok
+test_catalog_health_contract_and_validation (test_api.PrototypeTests.test_catalog_health_contract_and_validation) ... ok
+CATALOG count=100 requests=100 concurrency=10 p95_ms=57.0
+test_catalog_under_parallel_reads (test_api.PrototypeTests.test_catalog_under_parallel_reads) ... ok
+test_clock_correction_does_not_break_start_cancel_or_finish (test_api.PrototypeTests.test_clock_correction_does_not_break_start_cancel_or_finish) ... ok
+test_concurrent_reservations_in_20_trials (test_api.PrototypeTests.test_concurrent_reservations_in_20_trials) ... ok
+test_fleet_rules (test_api.PrototypeTests.test_fleet_rules) ... ok
+test_lifecycle_and_retry_preserve_cost (test_api.PrototypeTests.test_lifecycle_and_retry_preserve_cost) ... ok
+test_owner_isolation_and_persistence (test_api.PrototypeTests.test_owner_isolation_and_persistence) ... ok
+test_same_driver_cannot_book_two_different_cars_at_once (test_api.PrototypeTests.test_same_driver_cannot_book_two_different_cars_at_once) ... ok
+test_unique_indexes_at_storage_boundary (test_api.PrototypeTests.test_unique_indexes_at_storage_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 22.235s
+
+OK
+
+Run 3
+test_authentication_and_access (test_api.PrototypeTests.test_authentication_and_access) ... ok
+test_booking_and_maintenance_cannot_claim_same_car (test_api.PrototypeTests.test_booking_and_maintenance_cannot_claim_same_car) ... ok
+test_cancel_and_expire_at_exact_boundary (test_api.PrototypeTests.test_cancel_and_expire_at_exact_boundary) ... ok
+test_catalog_health_contract_and_validation (test_api.PrototypeTests.test_catalog_health_contract_and_validation) ... ok
+CATALOG count=100 requests=100 concurrency=10 p95_ms=57.3
+test_catalog_under_parallel_reads (test_api.PrototypeTests.test_catalog_under_parallel_reads) ... ok
+test_clock_correction_does_not_break_start_cancel_or_finish (test_api.PrototypeTests.test_clock_correction_does_not_break_start_cancel_or_finish) ... ok
+test_concurrent_reservations_in_20_trials (test_api.PrototypeTests.test_concurrent_reservations_in_20_trials) ... ok
+test_fleet_rules (test_api.PrototypeTests.test_fleet_rules) ... ok
+test_lifecycle_and_retry_preserve_cost (test_api.PrototypeTests.test_lifecycle_and_retry_preserve_cost) ... ok
+test_owner_isolation_and_persistence (test_api.PrototypeTests.test_owner_isolation_and_persistence) ... ok
+test_same_driver_cannot_book_two_different_cars_at_once (test_api.PrototypeTests.test_same_driver_cannot_book_two_different_cars_at_once) ... ok
+test_unique_indexes_at_storage_boundary (test_api.PrototypeTests.test_unique_indexes_at_storage_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 22.217s
+
+OK
+
+Edge end-to-end: PASS. Driver login, booking, start/finish and cost, operator fleet, mobile viewport, 3D orbit and animations, local Swagger UI with external requests blocked.

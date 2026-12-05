@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071421">
+  <title>Парк — городской каршеринг</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="#catalog"><span class="mark" aria-hidden="true">П</span>парк<span class="brand-dot">.</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="#catalog" id="catalog-link">Автомобили</a>
+        <a href="#history" id="history-link" hidden>Мои поездки</a>
+        <a href="#fleet" id="fleet-link" hidden>Автопарк</a>
+      </nav>
+      <div class="account"><span id="person"></span><button id="account" class="outline">Войти</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span></span> КАРШЕРИНГ В МОСКВЕ</p>
+        <h1>Город<br><em>в движении.</em></h1>
+        <p>Выберите автомобиль рядом. Бронь держится 15 минут, а стоимость поездки зависит от времени за рулем.</p>
+        <a class="jump" href="#vehicle-list">Смотреть автомобили <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="flow-grid"></div>
+        <div class="flow-lines"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="section-head" id="vehicle-list">
+        <div><p class="eyebrow accent">АВТОПАРК</p><h2 id="catalog-title">Автомобили</h2><p id="count" class="muted"></p></div>
+        <div class="filters">
+          <label><span>Класс</span><select id="category"><option value="">Все классы</option><option value="economy">Эконом</option><option value="comfort">Комфорт</option><option value="crossover">Кроссовер</option></select></label>
+          <label class="check"><input id="available" type="checkbox" checked> Только свободные</label>
+        </div>
+      </div>
+      <div id="cards" class="cards"></div>
+    </section>
+    <section id="history" hidden aria-labelledby="history-title">
+      <div class="section-head">
+        <div><p class="eyebrow accent">ЛИЧНЫЙ КАБИНЕТ</p><h1 id="history-title">Мои поездки</h1></div>
+        <label class="check sound"><input type="checkbox" id="sound" checked> Звук двигателя</label>
+      </div>
+      <div id="rentals" class="records"></div>
+    </section>
+    <section id="fleet" hidden aria-labelledby="fleet-title">
+      <div class="section-head"><div><p class="eyebrow accent">ПАНЕЛЬ ОПЕРАТОРА</p><h1 id="fleet-title">Управление автопарком</h1></div><button id="add-toggle">Добавить автомобиль</button></div>
+      <form id="new-car" class="panel car-form" hidden>
+        <label>Модель<input name="model" required minlength="2" maxlength="60"></label>
+        <label>Госномер<input name="plate" required minlength="5" maxlength="16"></label>
+        <label>Класс<select name="category"><option value="economy">Эконом</option><option value="comfort">Комфорт</option><option value="crossover">Кроссовер</option></select></label>
+        <label>Местоположение<input name="location" required minlength="2" maxlength="100"></label>
+        <label>Тариф, ₽/мин<input name="rubles" type="number" step=".01" min=".01" max="1000" required></label>
+        <button type="submit">Сохранить</button>
+      </form>
+      <div id="fleet-list" class="records"></div>
+    </section>
+  </main>
+  <footer><div class="shell"><strong>парк.</strong><span>Учебный прототип РТУ МИРЭА</span></div></footer>
+  <dialog id="vehicle-dialog" class="vehicle-dialog" aria-labelledby="vehicle-title">
+    <button id="close-vehicle" class="icon-close" type="button" aria-label="Закрыть карточку" autofocus>×</button>
+    <div id="vehicle-art" class="vehicle-art detail-art"></div>
+    <div id="vehicle-detail" class="vehicle-detail">
+      <div id="vehicle-labels" class="card-top"></div>
+      <h2 id="vehicle-title"></h2>
+      <dl id="vehicle-facts" class="vehicle-facts"></dl>
+      <div id="vehicle-action" class="detail-action"></div>
+    </div>
+  </dialog>
+  <dialog id="trip-dialog" class="trip-dialog" aria-labelledby="trip-title">
+    <button id="close-trip" class="icon-close" type="button" aria-label="Пропустить анимацию">×</button>
+    <div id="trip-art" class="trip-art" aria-hidden="true"></div>
+    <div class="trip-copy">
+      <p id="trip-model" class="eyebrow accent"></p>
+      <h2 id="trip-title"></h2>
+      <p id="trip-caption" class="muted"></p>
+    </div>
+  </dialog>
+  <dialog id="login" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-top"><h2 id="login-title">Вход в Парк</h2><button class="outline" type="button" id="close-login" aria-label="Закрыть">×</button></div>
+      <label>Электронная почта<input type="email" name="email" autocomplete="username" required></label>
+      <label>Пароль<input type="password" name="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error" role="alert" hidden></p>
+      <button type="submit">Войти</button>
+      <div class="demo"><span>Демо-аккаунты</span><button type="button" class="outline" data-demo="driver">Водитель</button><button type="button" class="outline" data-demo="operator">Оператор</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
